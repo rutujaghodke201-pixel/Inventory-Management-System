@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>➕ Add Customer</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input
+            type="text"
+            class="form-control"
+            name="customer_name"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label>Phone</label>
+        <input
+            type="text"
+            class="form-control"
+            name="phone">
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input
+            type="email"
+            class="form-control"
+            name="email">
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        <textarea
+            class="form-control"
+            name="address"></textarea>
+    </div>
+
+    <button class="btn btn-primary">
+        Save Customer
+    </button>
+
+</form>
+
+{% endblock %}

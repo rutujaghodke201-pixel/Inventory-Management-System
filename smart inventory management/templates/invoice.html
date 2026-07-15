@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4">🧾 Invoice</h2>
+
+    <div class="card p-4">
+
+        <h4>Invoice Module</h4>
+
+        <p>This module is under development.</p>
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Invoice No.</th>
+                <td>INV-001</td>
+            </tr>
+
+            <tr>
+                <th>Customer</th>
+                <td>Sample Customer</td>
+            </tr>
+
+            <tr>
+                <th>Date</th>
+                <td>{{ "Today" }}</td>
+            </tr>
+
+        </table>
+
+        <button class="btn btn-primary">
+            Print Invoice
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}

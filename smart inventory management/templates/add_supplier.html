@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>➕ Add Supplier</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label>Supplier Name</label>
+            <input type="text" class="form-control"
+                   name="supplier_name" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Phone</label>
+            <input type="text" class="form-control"
+                   name="phone">
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control"
+                   name="email">
+        </div>
+
+        <div class="mb-3">
+            <label>Address</label>
+            <textarea class="form-control"
+                      name="address"></textarea>
+        </div>
+
+        <button class="btn btn-success">
+            Save Supplier
+        </button>
+
+        <a href="/suppliers" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

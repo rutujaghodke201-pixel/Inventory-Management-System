@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4">🛒 Purchase History</h2>
+
+    <div class="mb-3">
+        <a href="/add-purchase" class="btn btn-success">
+            ➕ New Purchase
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Supplier</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Cost</th>
+                <th>Date</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for purchase in purchases %}
+
+        <tr>
+
+            <td>{{ purchase.id }}</td>
+            <td>{{ purchase.supplier_name }}</td>
+            <td>{{ purchase.product_name }}</td>
+            <td>{{ purchase.quantity }}</td>
+            <td>₹ {{ purchase.cost }}</td>
+            <td>{{ purchase.purchase_date }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

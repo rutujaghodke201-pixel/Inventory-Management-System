@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>🚚 Supplier Management</h2>
+
+<div class="d-flex justify-content-between mb-3">
+
+<a href="/add-supplier" class="btn btn-success">
+➕ Add Supplier
+</a>
+
+<form method="GET" action="/suppliers" class="d-flex">
+
+<input type="text"
+class="form-control me-2"
+name="search"
+placeholder="Search Supplier..."
+value="{{ search }}">
+
+<button class="btn btn-primary">
+Search
+</button>
+
+</form>
+
+</div>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Address</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for supplier in suppliers %}
+
+<tr>
+
+<td>{{ supplier.id }}</td>
+<td>{{ supplier.supplier_name }}</td>
+<td>{{ supplier.phone }}</td>
+<td>{{ supplier.email }}</td>
+<td>{{ supplier.address }}</td>
+
+<td>
+
+<a href="/edit-supplier/{{ supplier.id }}"
+class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="/delete-supplier/{{ supplier.id }}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete Supplier?')">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

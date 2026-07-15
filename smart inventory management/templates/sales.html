@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>🛒 New Sale</h2>
+
+<form method="POST">
+
+    <label>Select Product</label>
+
+    <select name="product_id" class="form-control">
+
+        {% for product in products %}
+
+        <option value="{{ product.id }}">
+            {{ product.product_name }} (Stock: {{ product.quantity }})
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br>
+
+    <label>Quantity</label>
+
+    <input
+        type="number"
+        name="quantity"
+        class="form-control"
+        required>
+
+    <br>
+
+    <button class="btn btn-success">
+        Complete Sale
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>📜 Sales History</h2>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Product</th>
+<th>Quantity</th>
+<th>Total</th>
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for sale in sales %}
+
+<tr>
+
+<td>{{ sale.id }}</td>
+<td>{{ sale.product_name }}</td>
+<td>{{ sale.quantity }}</td>
+<td>₹ {{ sale.total }}</td>
+<td>{{ sale.sale_date }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

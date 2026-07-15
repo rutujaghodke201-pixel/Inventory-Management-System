@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>👥 Customer Management</h2>
+
+<div class="d-flex justify-content-between mb-3">
+
+    <a href="/add-customer" class="btn btn-success">
+        ➕ Add Customer
+    </a>
+
+    <form method="GET" action="/customers" class="d-flex">
+
+        <input
+            type="text"
+            class="form-control me-2"
+            name="search"
+            placeholder="Search customer..."
+            value="{{ search }}">
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for customer in customers %}
+
+    <tr>
+
+        <td>{{ customer.id }}</td>
+        <td>{{ customer.customer_name }}</td>
+        <td>{{ customer.phone }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.address }}</td>
+
+        <td>
+
+            <a href="/edit-customer/{{ customer.id }}"
+               class="btn btn-warning btn-sm">
+                Edit
+            </a>
+
+            <a href="/delete-customer/{{ customer.id }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Delete this customer?')">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
